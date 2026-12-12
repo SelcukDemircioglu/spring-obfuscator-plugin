@@ -13,10 +13,14 @@ set -euo pipefail
 
 NEXUS_BASE="${NEXUS_BASE:-https://nexus.sesasis.com}"
 NEXUS_MAVEN_REPO="${NEXUS_BASE}/repository/maven-releases"
-NEXUS_USER="${NEXUS_USER:-admin}"
-NEXUS_PASS="${NEXUS_PASS:-(Ses@s!s.1923**)}"
+# Kimlik bilgileri koda yazılmaz: ortam değişkeninden (NEXUS_USER / NEXUS_PASS) gelir, yoksa sorulur.
+NEXUS_USER="${NEXUS_USER:-}"
+NEXUS_PASS="${NEXUS_PASS:-}"
 PLUGIN_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 
+if [[ -z "$NEXUS_USER" ]]; then
+  read -rp "Nexus kullanıcı adı: " NEXUS_USER
+fi
 if [[ -z "$NEXUS_PASS" ]]; then
   read -rsp "Nexus şifresi: " NEXUS_PASS
   echo ""
